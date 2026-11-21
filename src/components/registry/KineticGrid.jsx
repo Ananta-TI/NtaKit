@@ -91,8 +91,8 @@ export default function KineticGrid({
     return t * t * (3 - 2 * t);
   };
 
-  // Menghitung visibility berdasarkan jarak ke mouse.
-  // 1 = sangat dekat mouse, 0 = jauh dari mouse
+  // Calculate visibility based on distance to the mouse.
+  // 1 = closest to the mouse, 0 = farthest
   const getMouseVisibility = (x, y, mouse) => {
     const dx = x - mouse.x;
     const dy = y - mouse.y;
@@ -122,7 +122,7 @@ export default function KineticGrid({
       rows,
       pressStrength
     ) => {
-      // Lock sisi grid
+      // Pin the grid edges
       const edgeMargin = 1.5;
 
       const colPin = Math.min(
@@ -143,7 +143,7 @@ export default function KineticGrid({
       const dy = gy - mouse.y;
       const dist = Math.sqrt(dx * dx + dy * dy);
 
-      // Di luar radius deformasi
+      // Outside the deformation radius
       if (dist >= influenceRadius || dist <= 0 || pinFactor <= 0) {
         return {
           pt: {

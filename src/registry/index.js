@@ -2,8 +2,8 @@
 import AnimatedBeamDemo from "../components/Demo/AnimatedBeamDemo";
 import { SubmitButton } from "../components/registry/SubmitButton";
 import MagneticEffectDemo from "../components/Demo/MagneticEffectDemo";
-import KineticGrid from "../components/registry/KineticGrid";
 import KineticGridDemo from "../components/Demo/KineticGridDemo";
+import GridTrailBackgroundDemo from "../components/Demo/GridTrailBackgroundDemo";
 import GithubIsometric from "../components/Demo/GithubIsometricDemo";
 import ContactDemo from "../components/Demo/ContactFromDemo";
 
@@ -13,6 +13,7 @@ import ContactRaw from "../components/registry/ContactForm.jsx?raw";
 import SubmitButtonRaw from "../components/registry/SubmitButton.jsx?raw";
 import MagnetRaw from "../components/registry/Magnet.jsx?raw";
 import KineticGridRaw from "../components/registry/KineticGrid.jsx?raw";
+import GridTrailBackgroundRaw from "../components/registry/GridTrailBackground.jsx?raw";
 import GithubIsometricRaw from "../components/registry/GithubIsometric.jsx?raw";
 
 // cleaner
@@ -310,13 +311,13 @@ const toRef = useRef(null);
       },
     ],
     controls: [],
-    usage: `import MagneticEffect from "./MagneticEffect";
+    usage: `import Magnet from "./Magnet";
 
 export default function App() {
   return (
-    <MagneticEffect>
+    <Magnet>
       <button>Magnetic Button</button>
-    </MagneticEffect>
+    </Magnet>
   );
 }`
   },
@@ -343,14 +344,6 @@ export default function App() {
       nodeActiveRadius: 3.2,
     },
     propsTable: [
-      {
-        name: "isDarkMode",
-        type: "boolean",
-        required: false,
-        default: "true",
-        desc: "Enable dark mode for grid and node colors",
-        controlType: "toggle",
-      },
       {
         name: "cellSize",
         type: "number",
@@ -479,15 +472,46 @@ export default function App() {
       { name: "outsideDotOpacity", label: "Outside Dot Opacity", type: "number", default: 0.01 },
       { name: "nodeBaseRadius", label: "Node Base Radius", type: "number", default: 1.5 },
       { name: "nodeActiveRadius", label: "Node Active Radius", type: "number", default: 3.2 },
-      { name: "isDarkMode", label: "Dark Mode", type: "boolean", default: true },
     ],
     usage: `import KineticGrid from "./KineticGrid";
 
 export default function App() {
   return (
-    <KineticGrid isDarkMode={true} />
+    <div className="relative h-screen w-full overflow-hidden">
+      <KineticGrid />
+    </div>
   );
 }`
+  },
+
+  "grid-trail": {
+    name: "grid trail",
+    category: "backgrounds",
+    description:
+      "Interactive dot-grid background with a cursor trail that snaps to the nearest dots and fades out when the pointer stops.",
+    component: GridTrailBackgroundDemo,
+    code: getCleanCode(GridTrailBackgroundRaw),
+    defaultProps: {},
+    propsTable: [
+      {
+        name: "className",
+        type: "string",
+        required: false,
+        default: "",
+        desc: "Additional class for styling the canvas",
+        controlType: "text",
+      },
+    ],
+    controls: [],
+    usage: `import GridTrailBackground from "./GridTrailBackground";
+
+export default function App() {
+  return (
+    <div className="relative h-screen w-full overflow-hidden">
+      <GridTrailBackground />
+    </div>
+  );
+}`,
   },
 
   "submit-button": {

@@ -16,19 +16,24 @@ export default defineConfig({
         files: [{ path: "src/components/registry/KineticGrid.jsx" }]
       },
       {
+        name: "grid-trail",
+        type: "registry:component",
+        files: [{ path: "src/components/registry/GridTrailBackground.jsx" }]
+      },
+      {
         name: "github-isometric",
         type: "registry:component",
         files: [{ path: "src/components/registry/GithubIsometric.jsx" }]
       },
       {
-        name: "button",
+        name: "magnetic-effect",
         type: "registry:component",
-        files: [{ path: "src/components/registry/Button.jsx" }]
+        files: [{ path: "src/components/registry/Magnet.jsx" }]
       },
       {
-        name: "spotlight-grid",
+        name: "submit-button",
         type: "registry:component",
-        files: [{ path: "src/components/registry/SpotlightGrid.jsx" }]
+        files: [{ path: "src/components/registry/SubmitButton.jsx" }]
       },
       {
         name: "contact-form",

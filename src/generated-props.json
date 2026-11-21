@@ -137,6 +137,20 @@
       "desc": "GitHub username to fetch and visualize contributions for"
     }
   ],
+  "grid-trail-background": [
+    {
+      "name": "isDarkMode",
+      "type": "boolean",
+      "default": "true",
+      "desc": "Use the dark palette (true) or light palette (false)"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "",
+      "desc": "Additional class for styling the canvas"
+    }
+  ],
   "kinetic-grid": [
     {
       "name": "isDarkMode",
