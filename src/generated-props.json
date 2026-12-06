@@ -129,6 +129,44 @@
       "desc": "Additional class to change or add styling to the main wrapper."
     }
   ],
+  "feature-gallery": [
+    {
+      "name": "items",
+      "type": "object",
+      "default": "[]",
+      "desc": "-"
+    },
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "default": "What we do",
+      "desc": "Small label above the title"
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Everything your team needs in one place.",
+      "desc": "Section heading"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": "A flexible set of services designed to move from idea to launch without losing the details.",
+      "desc": "Section description"
+    },
+    {
+      "name": "ctaLabel",
+      "type": "string",
+      "default": "",
+      "desc": "Label for the modal action button. Leave empty to hide it."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "",
+      "desc": "Additional class for the section wrapper"
+    }
+  ],
   "github-isometric": [
     {
       "name": "username",

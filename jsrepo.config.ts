@@ -21,6 +21,11 @@ export default defineConfig({
         files: [{ path: "src/components/registry/GridTrailBackground.jsx" }]
       },
       {
+        name: "feature-gallery",
+        type: "registry:component",
+        files: [{ path: "src/components/registry/FeatureGallery.jsx" }]
+      },
+      {
         name: "github-isometric",
         type: "registry:component",
         files: [{ path: "src/components/registry/GithubIsometric.jsx" }]

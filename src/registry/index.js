@@ -4,6 +4,7 @@ import { SubmitButton } from "../components/registry/SubmitButton";
 import MagneticEffectDemo from "../components/Demo/MagneticEffectDemo";
 import KineticGridDemo from "../components/Demo/KineticGridDemo";
 import GridTrailBackgroundDemo from "../components/Demo/GridTrailBackgroundDemo";
+import FeatureGalleryDemo from "../components/Demo/FeatureGalleryDemo";
 import GithubIsometric from "../components/Demo/GithubIsometricDemo";
 import ContactDemo from "../components/Demo/ContactFromDemo";
 
@@ -14,6 +15,7 @@ import SubmitButtonRaw from "../components/registry/SubmitButton.jsx?raw";
 import MagnetRaw from "../components/registry/Magnet.jsx?raw";
 import KineticGridRaw from "../components/registry/KineticGrid.jsx?raw";
 import GridTrailBackgroundRaw from "../components/registry/GridTrailBackground.jsx?raw";
+import FeatureGalleryRaw from "../components/registry/FeatureGallery.jsx?raw";
 import GithubIsometricRaw from "../components/registry/GithubIsometric.jsx?raw";
 
 // cleaner
@@ -509,6 +511,108 @@ export default function App() {
   return (
     <div className="relative h-screen w-full overflow-hidden">
       <GridTrailBackground />
+    </div>
+  );
+}`,
+  },
+
+  "feature-gallery": {
+    name: "feature gallery",
+    category: "components",
+    description:
+      "Interactive feature gallery with a draggable 3D card stack, a responsive grid view, and a keyboard-friendly detail modal.",
+    component: FeatureGalleryDemo,
+    code: getCleanCode(FeatureGalleryRaw),
+    defaultProps: {},
+    propsTable: [
+      {
+        name: "items",
+        type: "array",
+        required: true,
+        default: "[]",
+        desc: "Feature items rendered in the stack and grid. Each item supports title, text, icon (React component), and an optional image URL.",
+        controlType: "array",
+      },
+      {
+        name: "eyebrow",
+        type: "string",
+        required: false,
+        default: "What we do",
+        desc: "Small label displayed above the section heading.",
+        controlType: "text",
+      },
+      {
+        name: "title",
+        type: "string",
+        required: false,
+        default: "Everything your team needs in one place.",
+        desc: "Main section heading.",
+        controlType: "text",
+      },
+      {
+        name: "description",
+        type: "string",
+        required: false,
+        default:
+          "A flexible set of services designed to move from idea to launch without losing the details.",
+        desc: "Supporting text displayed below the heading.",
+        controlType: "text",
+      },
+      {
+        name: "palette",
+        type: "array",
+        required: false,
+        default: "-",
+        desc: "Accent colors used for cards, icons, and the modal. Accepts hex strings or { bg, fg } objects. Defaults to a four-color palette.",
+        controlType: "array",
+      },
+      {
+        name: "ctaLabel",
+        type: "string",
+        required: false,
+        default: "",
+        desc: "Label for the optional modal action button. Leave empty to hide it.",
+        controlType: "text",
+      },
+      {
+        name: "onCta",
+        type: "function",
+        required: false,
+        default: "-",
+        desc: "Called after the modal action closes the dialog.",
+        controlType: "function",
+      },
+      {
+        name: "className",
+        type: "string",
+        required: false,
+        default: "",
+        desc: "Additional class for the section wrapper.",
+        controlType: "text",
+      },
+    ],
+    controls: [],
+    usage: `import FeatureGallery from "./FeatureGallery";
+import { Palette, Rocket, Sparkles } from "lucide-react";
+
+const items = [
+  { title: "Design tokens", text: "Keep every surface consistent.", icon: Palette },
+  { title: "Motion presets", text: "Reusable spring and easing patterns.", icon: Sparkles },
+  { title: "Ship faster", text: "Copy the source and make it yours.", icon: Rocket },
+];
+
+export default function App() {
+  // The gallery fills its parent, so give the wrapper a height.
+  return (
+    <div className="h-[820px] w-full">
+      <FeatureGallery
+        items={items}
+        eyebrow="What we do"
+        title="Everything your team needs in one place."
+        description="A flexible set of services designed to move from idea to launch."
+        ctaLabel="Get started"
+        onCta={() => console.log("cta")}
+      />
     </div>
   );
 }`,
