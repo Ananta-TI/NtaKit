@@ -5,6 +5,8 @@ import Header from "./components/ui/Header";
 import AppLayout from "./pages/AppLayout";
 import LandingPage from "./pages/LandingPage";
 import ComponentPage from "./pages/ComponentPage";
+import TemplatesPage from "./pages/TemplatesPage";
+import TemplatePage from "./pages/TemplatePage";
 import InstallationPage from "./components/ui/Installation";
 import Contact from "./components/ui/Contact";
 import TestPage from "./playground/Test";
@@ -26,6 +28,8 @@ function App() {
             <Route element={<AppLayout />}>
               <Route path="/installation" element={<InstallationPage />} />
               <Route path="/components/:id" element={<ComponentPage />} />
+              <Route path="/templates" element={<TemplatesPage />} />
+              <Route path="/templates/:id" element={<TemplatePage />} />
               <Route path="/test" element={<TestPage />} />
             </Route>
           </Routes>

@@ -1,8 +1,7 @@
-import { useContext } from "react";
-import { Code2, Box, Activity, Layers, ArrowUpRight } from "lucide-react";
+import { Code2, Box, Activity, Layers, ArrowUpRight, LayoutTemplate } from "lucide-react";
 import { motion } from "framer-motion";
-import { ThemeContext } from "../../context/ThemeContext";
 import { componentRegistry } from "../../registry";
+import { templateList } from "../../data/templates";
 
 function GithubIcon({ size = 16 }) {
   return (
@@ -44,6 +43,7 @@ export default function PromoSidebar() {
           <p className="text-[10px] font-semibold text-brand-text/20 uppercase tracking-[0.2em] mb-3">Insights</p>
           <div className="space-y-2">
             {[
+              { label: "Templates", value: templateList.length, icon: <LayoutTemplate size={12} /> },
               { label: "Components", value: allComponents.length, icon: <Box size={12} /> },
               { label: "Framework", value: "React 18", icon: <Layers size={12} /> },
               { label: "Target", value: "60 FPS", icon: <Activity size={12} /> },

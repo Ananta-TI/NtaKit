@@ -11,6 +11,7 @@ import {
   Mail,
   Home,
   ChevronRight,
+  LayoutTemplate,
 } from "lucide-react";
 import {
   motion,
@@ -19,10 +20,9 @@ import {
   useScroll,
 } from "framer-motion";
 import { componentRegistry } from "../../registry";
+import { templateRegistry } from "../../data/templates";
 
 /* ================= UTIL ================= */
-
-const firstComponentKey = Object.keys(componentRegistry)[0];
 
 const navLinks = [
   {
@@ -36,6 +36,12 @@ const navLinks = [
     to:  "/installation",
     match: (p) => p.startsWith("/installation") || p.startsWith("/components"),
     icon: Layers,
+  },
+  {
+    label: "Templates",
+    to: "/templates",
+    match: (p) => p.startsWith("/templates"),
+    icon: LayoutTemplate,
   },
   {
     label: "Contact",
@@ -52,6 +58,7 @@ export default function Header() {
 
   const isDocsArea =
     location.pathname.startsWith("/components") ||
+    location.pathname.startsWith("/templates") ||
     location.pathname.startsWith("/installation");
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -93,8 +100,23 @@ export default function Header() {
   const isActive = (link) => link.match(location.pathname);
   const isIslandMode = !isDocsArea && scrolled;
 
-  const filteredComponents = searchQuery.trim()
-    ? Object.entries(componentRegistry).filter(([key, data]) => {
+  const searchEntries = [
+    ...Object.entries(templateRegistry).map(([key, data]) => ({
+      key,
+      data,
+      category: "templates",
+      to: `/templates/${key}`,
+    })),
+    ...Object.entries(componentRegistry).map(([key, data]) => ({
+      key,
+      data,
+      category: data.category,
+      to: `/components/${key}`,
+    })),
+  ];
+
+  const filteredResults = searchQuery.trim()
+    ? searchEntries.filter(({ key, data }) => {
         const query = searchQuery.toLowerCase();
 
         return (
@@ -102,10 +124,10 @@ export default function Header() {
           key.toLowerCase().includes(query)
         );
       })
-    : Object.entries(componentRegistry).slice(0, 6);
+    : searchEntries.slice(0, 8);
 
-  const handleSelectComponent = (key) => {
-    navigate(`/components/${key}`);
+  const handleSelectResult = (result) => {
+    navigate(result.to);
     setIsSearchOpen(false);
     setSearchQuery("");
   };
@@ -238,7 +260,7 @@ export default function Header() {
                 <input
                   type="text"
                   autoFocus
-                  placeholder="Search components..."
+                  placeholder="Search components, backgrounds, templates..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="flex-1 border-none bg-transparent text-sm text-brand-text outline-none placeholder:text-brand-text/30"
@@ -254,25 +276,29 @@ export default function Header() {
               </div>
 
               <div className="max-h-[60vh] overflow-y-auto p-2 custom-scrollbar">
-                {filteredComponents.length > 0 ? (
+                {filteredResults.length > 0 ? (
                   <div className="flex flex-col gap-1">
-                    {filteredComponents.map(([key, data]) => (
+                    {filteredResults.map((result) => (
                       <button
-                        key={key}
-                        onClick={() => handleSelectComponent(key)}
+                        key={`${result.category}-${result.key}`}
+                        onClick={() => handleSelectResult(result)}
                         className="group flex w-full items-center justify-between rounded-xl px-3 py-3 text-left transition-colors hover:bg-brand-surface/30"
                       >
                         <div className="flex items-center gap-3">
                           <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-brand-border bg-brand-surface/50 text-brand-text/40 transition-colors group-hover:border-brand-accent/30 group-hover:text-brand-accent">
-                            <Layers size={14} />
+                            {result.category === "templates" ? (
+                              <LayoutTemplate size={14} />
+                            ) : (
+                              <Layers size={14} />
+                            )}
                           </div>
 
                           <div>
                             <p className="text-sm font-semibold text-brand-text transition-colors group-hover:text-brand-accent">
-                              {data.name}
+                              {result.data.name}
                             </p>
                             <p className="mt-0.5 font-mono text-[11px] text-brand-text/40">
-                              {key}
+                              {result.category} / {result.key}
                             </p>
                           </div>
                         </div>
@@ -291,7 +317,7 @@ export default function Header() {
                     </div>
 
                     <p className="text-sm font-medium text-brand-text/60">
-                      No components found.
+                      No results found.
                     </p>
                     <p className="mt-1 text-xs text-brand-text/30">
                       We couldn't find anything matching "{searchQuery}"
@@ -309,7 +335,7 @@ export default function Header() {
                 </span>
 
                 <span className="text-[10px] text-brand-text/40">
-                  {filteredComponents.length} results
+                  {filteredResults.length} results
                 </span>
               </div>
             </motion.div>
@@ -366,6 +392,27 @@ export default function Header() {
 
               {isDocsArea && (
                 <div className="flex-1 overflow-y-auto border-t border-brand-border p-4 custom-scrollbar">
+                  <p className="mb-3 text-[10px] font-bold uppercase tracking-wider text-brand-accent">
+                    Templates
+                  </p>
+
+                  <div className="mb-6 flex flex-col gap-1">
+                    {Object.entries(templateRegistry).map(([key, data]) => (
+                      <Link
+                        key={key}
+                        to={`/templates/${key}`}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={`block rounded-lg px-3 py-2 text-sm transition-all ${
+                          location.pathname === `/templates/${key}`
+                            ? "bg-brand-surface/30 font-semibold text-brand-accent"
+                            : "text-brand-text/60 hover:bg-brand-surface/30 hover:text-brand-text"
+                        }`}
+                      >
+                        {data.name}
+                      </Link>
+                    ))}
+                  </div>
+
                   <p className="mb-3 text-[10px] font-bold uppercase tracking-wider text-brand-accent">
                     Components
                   </p>
